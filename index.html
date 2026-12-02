@@ -398,6 +398,8 @@ html[data-y="2025"] .lb{background:#061416}
 .lb-pdf{align-self:flex-start;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--c);color:var(--c);text-decoration:none}
 .lb-pdf[hidden]{display:none}
 .sh-ico{font-size:.72em;margin-left:5px;vertical-align:.12em}
+.app .th{position:relative}
+.oc-badge{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ff6b6b;color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -586,8 +588,8 @@ const appURL=a=>a.href||`https://syjh0412.github.io/${a.r}/`;
 const APPS=[
   {r:"bio-classification", d:"2026.08", t:"생물 분류 노선도", u:"중1 · 생물의 다양성", x:"관찰 기록만 보고 갈림길을 지나 생물 카드 27장을 다섯 계로 분류합니다"},
   {r:"state-change", href:"https://mickeybio91.github.io/state-change/", d:"2026.09", t:"물질의 상태 변화 탐구 실험실", u:"중1 · Ⅳ 물질의 상태 변화", by:"김O희 선생님", x:"얼음 가열·수증기 냉각을 시뮬레이션하며 입자 움직임을 관찰하고, 손으로 그린 온도 변화 그래프를 정답 그래프와 비교합니다"},
-  {r:"question", d:"2026.11", t:"힘 탐정 사무소", u:"중1 · Ⅴ 힘의 작용", x:"궁금한 점을 ‘사건’으로 접수하고 친구 질문에 답하며 차시마다 성찰을 남깁니다", star:true},
-  {r:"gas-trip", d:"2026.11", t:"통통 입자 여행", u:"중1 · Ⅵ 기체의 성질", x:"입자 가이드가 되어 9차시 여행지를 돌며 압력·보일·샤를 법칙을 입자로 설명하고 도장을 모읍니다"},
+  {r:"question", open:"10.19 공개수업", d:"2026.11", t:"힘 탐정 사무소", u:"중1 · Ⅴ 힘의 작용", x:"궁금한 점을 ‘사건’으로 접수하고 친구 질문에 답하며 차시마다 성찰을 남깁니다", star:true},
+  {r:"gas-trip", open:"11.30 공개수업", d:"2026.11", t:"통통 입자 여행", u:"중1 · Ⅵ 기체의 성질", x:"입자 가이드가 되어 9차시 여행지를 돌며 압력·보일·샤를 법칙을 입자로 설명하고 도장을 모읍니다"},
   {r:"gas-booth", d:"2026.11", t:"기체 실험 부스", u:"중1 · 기체의 성질", x:"압력·보일·샤를 법칙 실험 31가지를 골라 슬라이드로 설명하고 활동지를 인쇄합니다"},
   {r:"ex", d:"2026.10", t:"우주 탐사 오디세이", u:"중1 · 태양계", x:"탐사선 OMEGA-1호의 5단계 암호를 4인 모둠이 태양계 개념으로 풀어냅니다"},
   {r:"araho-solar", d:"2026.11", t:"아라호 관제센터", u:"중1 · Ⅶ-1 태양계와 태양 활동", x:"미션 학습, 태양 활동 시뮬레이터, 한 줄 논술로 이어지는 수업·논술 연습 앱"},
@@ -982,7 +984,7 @@ function appsSlide(){
     <h2 class="h-big one">바이브코딩으로 만든 수업 웹앱</h2>
     <p class="lede">8월 「AI 윤리 극장」부터 지금까지, 단원과 수업 흐름에 맞춰 직접 만든 웹앱을 학년·단원 순으로 모았습니다. 누르면 새 창에서 열립니다. 회원 선생님들이 만든 앱도 이어서 모아 갑니다.</p>
     <div class="apps">${APPS.map(a=>`<a class="app${a.star?' star':''}" href="${appURL(a)}" target="_blank" rel="noopener">
-      <div class="th"><img src="${IMG('app-'+(a.img||a.r))}" alt="${esc(a.t)} 첫 화면" loading="lazy"></div>
+      <div class="th">${a.open?`<span class="oc-badge">🎤 ${esc(a.open)}</span>`:''}<img src="${IMG('app-'+(a.img||a.r))}" alt="${esc(a.t)} 첫 화면" loading="lazy"></div>
       <div class="bd"><span class="dt">${a.d}</span><h3>${esc(a.t)}</h3><p class="u">${esc(a.u)}</p>${a.by?`<p class="u" style="opacity:.85">만든 이 · ${esc(a.by)}</p>`:''}<p>${esc(a.x)}</p><span class="go">열기 ↗</span></div></a>`).join('')}</div>
   </div></section>`;
 }
