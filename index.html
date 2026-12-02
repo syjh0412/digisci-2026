@@ -71,6 +71,13 @@ h1,h2,h3,p{margin:0}
 .scale{position:absolute;right:calc(var(--pad) + 26px);top:50%;transform:translateY(-50%);display:flex;gap:10px;align-items:stretch;height:46vh;font-size:12.5px;color:var(--muted)}
 .scale .rail{width:12px;border-radius:6px;background:linear-gradient(0deg,var(--i1),var(--i2) 18%,var(--i3) 36%,var(--i4) 54%,var(--i5) 72%,var(--i6) 88%,var(--i7))}
 .scale .lbl{display:flex;flex-direction:column;justify-content:space-between}
+.cover-photos{position:absolute;right:calc(var(--pad) + 96px);top:50%;transform:translateY(-52%);width:clamp(240px,19vw,380px);display:flex;flex-direction:column;gap:22px;z-index:1}
+.cover-photos figure{margin:0;background:#fff;padding:8px 8px 6px;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cover-photos figure:nth-child(1){transform:rotate(-2.2deg)}
+.cover-photos figure:nth-child(2){transform:rotate(1.8deg);margin-left:-18px}
+.cover-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.cover-photos figcaption{font-size:12px;font-weight:600;color:#475569;text-align:center;padding-top:5px}
+@media (max-width:1280px){.cover-photos{display:none}}
 @media (max-width:900px){.scale{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding-bottom:16px}}
 @media (prefers-reduced-motion:reduce){.year{animation:none}}
 
@@ -802,6 +809,7 @@ function cover(){
       <div><strong>7</strong><span>개 지역 교원에게<br>문을 연 특강</span></div>
     </div>
   </div>
+  <div class="cover-photos" aria-hidden="true"><figure><img src="${IMG('cover-festa')}" alt=""><figcaption>경기교육연구 페스타 2026 · 신과수 부스</figcaption></figure><figure><img src="${IMG('cover-ws8')}" alt=""><figcaption>8차 워크숍 · 한 해 마무리</figcaption></figure></div>
   <div class="scale" aria-hidden="true"><div class="lbl"><span>11월</span><span>4월</span></div><div class="rail"></div></div>
   </section>`;
 }
