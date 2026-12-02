@@ -399,7 +399,7 @@ html[data-y="2025"] .lb{background:#061416}
 .lb-pdf[hidden]{display:none}
 .sh-ico{font-size:.72em;margin-left:5px;vertical-align:.12em}
 .app .th{position:relative}
-.oc-badge{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ff6b6b;color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.oc-badge{display:inline-flex;align-items:center;gap:3px;margin-left:7px;padding:2px 8px;border-radius:999px;background:#ff6b6b;color:#fff;font-size:11px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -984,8 +984,8 @@ function appsSlide(){
     <h2 class="h-big one">바이브코딩으로 만든 수업 웹앱</h2>
     <p class="lede">8월 「AI 윤리 극장」부터 지금까지, 단원과 수업 흐름에 맞춰 직접 만든 웹앱을 학년·단원 순으로 모았습니다. 누르면 새 창에서 열립니다. 회원 선생님들이 만든 앱도 이어서 모아 갑니다.</p>
     <div class="apps">${APPS.map(a=>`<a class="app${a.star?' star':''}" href="${appURL(a)}" target="_blank" rel="noopener">
-      <div class="th">${a.open?`<span class="oc-badge">🎤 ${esc(a.open)}</span>`:''}<img src="${IMG('app-'+(a.img||a.r))}" alt="${esc(a.t)} 첫 화면" loading="lazy"></div>
-      <div class="bd"><span class="dt">${a.d}</span><h3>${esc(a.t)}</h3><p class="u">${esc(a.u)}</p>${a.by?`<p class="u" style="opacity:.85">만든 이 · ${esc(a.by)}</p>`:''}<p>${esc(a.x)}</p><span class="go">열기 ↗</span></div></a>`).join('')}</div>
+      <div class="th"><img src="${IMG('app-'+(a.img||a.r))}" alt="${esc(a.t)} 첫 화면" loading="lazy"></div>
+      <div class="bd"><span class="dt">${a.d}</span><h3>${esc(a.t)}${a.open?`<span class="oc-badge">🎤 ${esc(a.open)}</span>`:''}</h3><p class="u">${esc(a.u)}</p>${a.by?`<p class="u" style="opacity:.85">만든 이 · ${esc(a.by)}</p>`:''}<p>${esc(a.x)}</p><span class="go">열기 ↗</span></div></a>`).join('')}</div>
   </div></section>`;
 }
 
