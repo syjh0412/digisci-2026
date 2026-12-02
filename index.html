@@ -408,7 +408,7 @@ html[data-y="2025"] .lb{background:#061416}
   <a class="org" href="#cover">군포의왕 디지털기반과학교육연구회</a>
   <nav aria-label="슬라이드 바로가기" id="topnav"></nav>
   <div class="yr" role="group" aria-label="연도 선택"><a href="index.html" id="y26">2026</a><a href="index.html?y=2025" id="y25">2025</a></div>
-  <button class="present-btn ghost" id="shortBtn" type="button" title="8장만 골라 넘기는 4분 발표">4분 발표</button>
+  <button class="present-btn ghost" id="shortBtn" type="button" title="10장만 골라 넘기는 4분 발표">4분 발표</button>
   <button class="present-btn" id="presentBtn" type="button">발표 모드</button>
 </header>
 
@@ -1263,7 +1263,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
 
 /* ---------- 발표 모드 ---------- */
 const html=document.documentElement, all=[...document.querySelectorAll('.slide')];
-const S5=['cover','theme','timeline','w2','w7','apps','shares','end'];
+const S5=['cover','theme','timeline','w2','w6','w7','apps','shares','province','end'];
 all.forEach(s=>{if(S5.includes(s.id))s.classList.add('s5')});
 if(all.filter(s=>s.classList.contains('s5')).length<S5.length)$('#shortBtn').hidden=true;
 let slides=all;
