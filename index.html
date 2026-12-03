@@ -328,6 +328,8 @@ h1,h2,h3,p{margin:0}
 .hud #hudTime.over{color:#ff6b6b}
 .hud{position:fixed;right:22px;bottom:18px;z-index:30;display:none;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
 .present .hud{display:flex}
+.present #province-ws .sg-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.present #province-ws .sg-grid{margin-top:16px}
 .hud .track-p{width:120px;height:4px;border-radius:2px;background:var(--line)}
 .hud .track-p i{display:block;height:100%;border-radius:2px;background:var(--heat);background-size:120px 4px;width:0;transition:width .3s}
 .hud button{font:inherit;font-size:13px;color:var(--text);background:var(--night-2);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -415,7 +417,7 @@ html[data-y="2025"] .lb{background:#061416}
   <a class="org" href="#cover">군포의왕 디지털기반과학교육연구회</a>
   <nav aria-label="슬라이드 바로가기" id="topnav"></nav>
   <div class="yr" role="group" aria-label="연도 선택"><a href="index.html" id="y26">2026</a><a href="index.html?y=2025" id="y25">2025</a></div>
-  <button class="present-btn ghost" id="shortBtn" type="button" title="10장만 골라 넘기는 4분 발표">4분 발표</button>
+  <button class="present-btn ghost" id="shortBtn" type="button" title="12장만 골라 넘기는 4분 발표">4분 발표</button>
   <button class="present-btn" id="presentBtn" type="button">발표 모드</button>
 </header>
 
@@ -1271,7 +1273,7 @@ document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.close
 
 /* ---------- 발표 모드 ---------- */
 const html=document.documentElement, all=[...document.querySelectorAll('.slide')];
-const S5=['cover','theme','timeline','w2','w6','w7','apps','shares','province','end'];
+const S5=['cover','theme','timeline','w2','w6','w6-photos','province','province-ws','together','apps','shares','end'];
 all.forEach(s=>{if(S5.includes(s.id))s.classList.add('s5')});
 if(all.filter(s=>s.classList.contains('s5')).length<S5.length)$('#shortBtn').hidden=true;
 let slides=all;
