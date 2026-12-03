@@ -807,7 +807,7 @@ function cover(){
     <h1>2026학년도 연구회 활동 기록</h1>
     <p class="topic">연구 주제 <b>AI 기반 질문·탐구·피드백 연계 과학수업 모델 연구</b></p>
     <div class="stats">
-      <div><strong>${HELD.length+PROVINCE.filter(e=>!e.upcoming).length+TOGETHER.filter(e=>!e.upcoming).length}</strong><span>번의 모임과 연수<br>(4월 ~ 11월)</span></div>
+      <div><strong>${HELD.length+PROVINCE.length+TOGETHER.length}</strong><span>번의 모임과 연수<br>(4월 ~ 12월${PROVINCE.concat(TOGETHER).some(e=>e.upcoming)?' · 예정 포함':''})</span></div>
       <div><strong>${totalItems}</strong><span>가지 실험·수업 활동을 직접 해 봄<br>(자체 ${ownItems} + 신과수 ${sgItems})</span></div>
       <div><strong>${PROVINCE.filter(e=>e.topics).length}</strong><span>번 경기도신과수연구회<br>워크숍에 함께함</span></div>
       <div><strong>7</strong><span>개 지역 교원에게<br>문을 연 특강</span></div>
